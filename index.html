@@ -17,7 +17,7 @@
                             base: '#F4F1ED',    // 溫潤卡其底色
                             brown: '#5D4637',   // 經典咖啡標題
                             accent: '#8C7662',  // 木質調輔助色
-                            sand: '#E2D8CE',    // 卡片邊框
+                            sand: '#E2D8CE',    // 卡宴邊框
                             red: '#7F0019',     // 無印點綴紅
                             white: '#FFFFFF'
                         }
@@ -29,7 +29,7 @@
     </script>
     <style>
         body { font-family: 'Zen Maru Gothic', sans-serif; background-color: #F4F1ED; color: #444; -webkit-tap-highlight-color: transparent; }
-        .active-tab { color: #5D4637; font-weight: 900; }
+        .active-tab { color: #5D4637 !important; font-weight: 900; }
         .active-tab i { transform: translateY(-3px); color: #5D4637; }
         .tab-content { display: none; animation: fadeIn 0.4s ease-out; }
         .tab-content.active { display: block; }
@@ -55,26 +55,24 @@
         
         <section id="overview" class="tab-content active">
             <div class="muji-card p-5 mb-6">
-    <div class="flex justify-between items-end mb-4">
-        <div>
-            <h3 class="font-black text-muji-brown flex items-center">
-                <i class="fa-solid fa-calendar-week mr-2 text-muji-accent"></i> 沖繩一週天氣預報
-            </h3>
-            <p class="text-[9px] text-muji-accent font-bold mt-1 uppercase tracking-tighter">7-Day Forecast · Naha, Okinawa</p>
-        </div>
-        <span class="text-[9px] font-normal text-muji-accent bg-muji-base px-2 py-1 rounded-full border border-muji-sand" id="update-time">連線中...</span>
-    </div>
-
-    <div id="weather-container" class="flex overflow-x-auto hide-scroll gap-3 py-1 text-center">
-        <div class="w-full py-6 text-xs text-muji-accent animate-pulse flex flex-col items-center">
-            <i class="fa-solid fa-satellite-dish mb-2 text-lg"></i>
-            正在擷取未來一週氣象數據...
-        </div>
-    </div>
-    
-    <div class="flex justify-between items-center mt-3 pt-2 border-t border-muji-sand/50">
-        <p class="text-[8px] text-muji-accent italic">⬅️ 左右滑動查看完整一週</p>
-        <p class="text-[8px] text-muji-accent">Data by Open-Meteo</p>
+                <div class="flex justify-between items-end mb-4">
+                    <div>
+                        <h3 class="font-black text-muji-brown flex items-center">
+                            <i class="fa-solid fa-calendar-week mr-2 text-muji-accent"></i> 沖繩一週天氣預報
+                        </h3>
+                        <p class="text-[9px] text-muji-accent font-bold mt-1 uppercase tracking-tighter">7-Day Forecast · Naha, Okinawa</p>
+                    </div>
+                    <span class="text-[9px] font-normal text-muji-accent bg-muji-base px-2 py-1 rounded-full border border-muji-sand" id="update-time">連線中...</span>
+                </div>
+                <div id="weather-container" class="flex overflow-x-auto hide-scroll gap-3 py-1 text-center">
+                    <div class="w-full py-6 text-xs text-muji-accent animate-pulse flex flex-col items-center">
+                        <i class="fa-solid fa-satellite-dish mb-2 text-lg"></i>
+                        正在擷取未來一週氣象數據...
+                    </div>
+                </div>
+                <div class="flex justify-between items-center mt-3 pt-2 border-t border-muji-sand/50">
+                    <p class="text-[8px] text-muji-accent italic">⬅️ 左右滑動查看完整一週</p>
+                    <p class="text-[8px] text-muji-accent">Data by Open-Meteo</p>
                 </div>
             </div>
 
@@ -119,9 +117,7 @@
                 <button onclick="switchDay(3)" class="day-btn px-6 py-3 rounded-2xl bg-white text-muji-brown font-black text-sm shrink-0 border border-muji-sand" data-day="3">Day 3</button>
                 <button onclick="switchDay(4)" class="day-btn px-6 py-3 rounded-2xl bg-white text-muji-brown font-black text-sm shrink-0 border border-muji-sand" data-day="4">Day 4</button>
             </div>
-
-            <div id="itinerary-container" class="space-y-6">
-                </div>
+            <div id="itinerary-container" class="space-y-6"></div>
         </section>
 
         <section id="wallet" class="tab-content">
@@ -157,7 +153,7 @@
                     <h3 class="font-black text-muji-brown">支出明細</h3>
                     <button onclick="clearExpenses()" class="text-[10px] text-muji-accent underline">清除全部</button>
                 </div>
-                <div id="expense-list" class="space-y-3 max-h-60 overflow-y-auto pr-1"></div>
+                <div id="expense-list" class="space-y-3 max-h-60 overflow-y-auto pr-1 hide-scroll"></div>
                 <div class="border-t border-muji-sand mt-4 pt-4 flex justify-between font-black text-lg">
                     <span>總計</span>
                     <span id="totalExpense" class="text-muji-red">NT$ 0</span>
@@ -174,132 +170,36 @@
                     <button onclick="addCheck()" class="bg-muji-brown text-white px-5 rounded-xl btn-click"><i class="fa-solid fa-plus"></i></button>
                 </div>
             </div>
-
              <div class="muji-card p-6">
                 <h3 class="font-black text-muji-brown mb-4"><i class="fa-solid fa-note-sticky mr-2"></i> 個人備忘錄</h3>
-                <textarea id="memo" oninput="saveMemo()" class="w-full h-40 bg-muji-base p-4 rounded-2xl text-sm border-none leading-relaxed" placeholder="輸入文字... 網址會自動轉連結"></textarea>
+                <textarea id="memo" oninput="saveMemo()" class="w-full h-40 bg-muji-base p-4 rounded-2xl text-sm border-none leading-relaxed" placeholder="輸入文字..."></textarea>
                 <div id="memoLinks" class="flex flex-wrap gap-2 mt-4"></div>
             </div>
         </section>
 
-
         <section id="info" class="tab-content">     
-<div class="muji-card p-6 mb-6">
-    <h3 class="font-black text-muji-brown mb-4 flex items-center">
-        <i class="fa-solid fa-language mr-2"></i> 即時翻譯 (中 ➡️ 日)
-    </h3>
-    
-    <div class="flex flex-col gap-4">
-        <div class="relative">
-            <textarea id="cnInput" 
-                class="w-full bg-muji-base p-4 rounded-2xl text-sm h-28 border-none focus:ring-2 focus:ring-muji-accent outline-none shadow-inner text-muji-brown" 
-                placeholder="在此輸入中文內容..."></textarea>
-            <button onclick="document.getElementById('cnInput').value=''; document.getElementById('jpOutput').innerText='...';" 
-                class="absolute right-3 top-3 text-muji-accent/40">
-                <i class="fa-solid fa-circle-xmark"></i>
-            </button>
-        </div>
-
-        <div class="flex justify-center -my-2 z-10">
-            <div class="bg-white rounded-full p-2 shadow-sm border border-muji-sand text-muji-brown">
-                <i class="fa-solid fa-chevron-down"></i>
+            <div class="muji-card p-6 mb-6">
+                <h3 class="font-black text-muji-brown mb-4 flex items-center">
+                    <i class="fa-solid fa-language mr-2"></i> 即時翻譯 (中 ➡️ 日)
+                </h3>
+                <div class="flex flex-col gap-4">
+                    <div class="relative">
+                        <textarea id="cnInput" class="w-full bg-muji-base p-4 rounded-2xl text-sm h-28 border-none focus:ring-2 focus:ring-muji-accent outline-none shadow-inner text-muji-brown" placeholder="在此輸入中文內容..."></textarea>
+                        <button onclick="document.getElementById('cnInput').value=''; document.getElementById('jpOutput').innerText='...';" class="absolute right-3 top-3 text-muji-accent/40"><i class="fa-solid fa-circle-xmark"></i></button>
+                    </div>
+                    <div class="flex justify-center -my-2 z-10">
+                        <div class="bg-white rounded-full p-2 shadow-sm border border-muji-sand text-muji-brown"><i class="fa-solid fa-chevron-down"></i></div>
+                    </div>
+                    <div class="bg-white border-2 border-muji-sand p-6 rounded-3xl min-h-[100px] relative shadow-sm flex flex-col justify-center items-center text-center">
+                        <div id="jpOutput" class="text-xl font-black text-muji-brown leading-relaxed">...</div>
+                        <div class="w-full flex justify-end gap-4 mt-6 border-t border-muji-sand/50 pt-4">
+                            <button onclick="copyTranslation()" class="text-muji-accent text-xs font-bold btn-click flex items-center gap-1"><i class="fa-regular fa-copy"></i> 複製</button>
+                            <button onclick="speakJapanese()" class="bg-muji-brown text-white px-5 py-2.5 rounded-2xl text-xs font-black btn-click flex items-center gap-2 shadow-md"><i class="fa-solid fa-volume-high"></i> 播放發音</button>
+                        </div>
+                    </div>
+                    <button onclick="translateText()" class="w-full bg-muji-brown text-white py-4 rounded-2xl font-black text-md btn-click shadow-lg mt-2 active:scale-95 transition-transform">立即翻譯</button>
+                </div>
             </div>
-        </div>
-
-        <div class="bg-white border-2 border-muji-sand p-6 rounded-3xl min-h-[100px] relative shadow-sm flex flex-col justify-center items-center text-center">
-            <div id="jpOutput" class="text-xl font-black text-muji-brown leading-relaxed">...</div>
-            
-            <div class="w-full flex justify-end gap-4 mt-6 border-t border-muji-sand/50 pt-4">
-                <button onclick="copyTranslation()" class="text-muji-accent text-xs font-bold btn-click flex items-center gap-1">
-                    <i class="fa-regular fa-copy"></i> 複製
-                </button>
-                <button onclick="speakJapanese()" id="speakBtn" class="bg-muji-brown text-white px-5 py-2.5 rounded-2xl text-xs font-black btn-click flex items-center gap-2 shadow-md">
-                    <i class="fa-solid fa-volume-high"></i> 播放發音
-                </button>
-            </div>
-        </div>
-
-        <button onclick="translateText()" 
-            class="w-full bg-muji-brown text-white py-4 rounded-2xl font-black text-md btn-click shadow-lg mt-2 active:scale-95 transition-transform">
-            立即翻譯
-        </button>
-    </div>
-</div>
-
-<script>
-/**
- * 純淨版翻譯功能 (移除羅馬拼音)
- */
-async function translateText() {
-    const text = document.getElementById('cnInput').value.trim();
-    const outputDiv = document.getElementById('jpOutput');
-    
-    if (!text) {
-        outputDiv.innerText = "...";
-        return;
-    }
-
-    outputDiv.innerText = "正在翻譯...";
-
-    try {
-        // 使用 Google Translate API 鏡像接口
-        const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=zh-CN&tl=ja&dt=t&q=${encodeURIComponent(text)}`;
-        
-        const response = await fetch(url);
-        const data = await response.json();
-
-        if (data && data[0]) {
-            let translatedText = "";
-            data[0].forEach(item => {
-                if (item[0]) translatedText += item[0]; // 擷取翻譯後的日文
-            });
-            outputDiv.innerText = translatedText;
-        }
-    } catch (error) {
-        outputDiv.innerText = "連線異常，請稍後再試";
-        console.error("Translation Error:", error);
-    }
-}
-
-/**
- * 日本語語音合成 (TTS)
- */
-function speakJapanese() {
-    const text = document.getElementById('jpOutput').innerText;
-    if (!text || text === "..." || text === "正在翻譯...") return;
-
-    if (!window.speechSynthesis) {
-        alert("您的裝置不支援語音發音");
-        return;
-    }
-
-    // 停止目前正在播放的聲音
-    window.speechSynthesis.cancel();
-
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = 'ja-JP';
-    utterance.rate = 0.85; // 稍慢一點點，讓親友聽得更清楚
-    utterance.pitch = 1.0;
-
-    window.speechSynthesis.speak(utterance);
-}
-
-/**
- * 快速複製功能
- */
-function copyTranslation() {
-    const text = document.getElementById('jpOutput').innerText;
-    if (!text || text === "...") return;
-    
-    navigator.clipboard.writeText(text).then(() => {
-        // 簡單的視覺回饋
-        const btn = event.currentTarget;
-        const originalText = btn.innerHTML;
-        btn.innerHTML = '<i class="fa-solid fa-check"></i> 已複製';
-        setTimeout(() => btn.innerHTML = originalText, 2000);
-    });
-}
-<script>
 
             <h3 class="font-black text-muji-brown mb-4 px-2">日本旅遊提醒</h3>
             <div class="space-y-4">
@@ -308,20 +208,16 @@ function copyTranslation() {
                     <ul class="text-[11px] space-y-2 text-muji-accent">
                         <li>• 沖繩駕駛座在右側，請務必靠左行駛。</li>
                         <li>• 進入室內或榻榻米區域請脫鞋。</li>
-                        <li>• 結帳時請將錢放在專用的小托盤內，不要直接遞給店員。</li>
-                        <li>• 垃圾請確實分類，日本路邊很少垃圾桶，建議隨身攜帶塑膠袋。</li>
+                        <li>• 結帳時請將錢放在專用的小托盤內。</li>
+                        <li>• 垃圾請確實分類，建議隨身攜帶塑膠袋。</li>
                     </ul>
                 </div>
                 <div class="bg-white p-4 rounded-2xl border border-muji-sand shadow-sm">
                     <h4 class="font-black text-sm text-muji-brown mb-2"><i class="fa-solid fa-star mr-2"></i> 沖繩熱點推薦</h4>
-                    <p class="text-[11px] text-muji-accent leading-relaxed">
-                        必吃：阿古豬火鍋、塔可飯 (Taco Rice)、海葡萄、藍印封 (Blue Seal) 冰淇淋。<br>
-                        必去：除了水族館，古宇利島的夕陽與美國村的夜晚氛圍也非常值得體驗。
-                    </p>
+                    <p class="text-[11px] text-muji-accent leading-relaxed">必吃：阿古豬火鍋、塔可飯、海葡萄、Blue Seal 冰淇淋。必去：美麗海水族館、古宇利島、美國村。</p>
                 </div>
             </div>
         </section>
-
     </main>
 
     <nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white/90 backdrop-blur-lg h-20 border-t border-muji-sand flex justify-around items-center z-50 px-2 shadow-2xl rounded-t-[32px]">
@@ -389,6 +285,7 @@ function copyTranslation() {
             ]
         };
 
+        // 頁面切換
         function showTab(tabId) {
             document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
             document.getElementById(tabId).classList.add('active');
@@ -397,16 +294,18 @@ function copyTranslation() {
             window.scrollTo(0,0);
         }
 
+        // 行程切換
         function switchDay(day) {
             const container = document.getElementById('itinerary-container');
             container.innerHTML = '';
             document.querySelectorAll('.day-btn').forEach(btn => {
                 btn.className = "day-btn px-6 py-3 rounded-2xl bg-white text-muji-brown font-black text-sm shrink-0 border border-muji-sand";
             });
-            document.querySelector(`[data-day="${day}"]`).className = "day-btn px-6 py-3 rounded-2xl bg-muji-brown text-white font-black text-sm shrink-0 shadow-lg";
+            const activeBtn = document.querySelector(`[data-day="${day}"]`);
+            if(activeBtn) activeBtn.className = "day-btn px-6 py-3 rounded-2xl bg-muji-brown text-white font-black text-sm shrink-0 shadow-lg";
 
             travelData[day].forEach(item => {
-                const card = `
+                container.innerHTML += `
                 <div class="muji-card p-5 relative overflow-hidden">
                     <div class="flex justify-between items-start mb-3">
                         <div>
@@ -425,10 +324,10 @@ function copyTranslation() {
                         <a href="https://www.google.com/search?q=${encodeURIComponent(item.name)}+沖繩+食記" target="_blank" class="flex-1 bg-muji-sand text-muji-brown text-center py-2 rounded-xl text-[10px] font-black btn-click">查看食記</a>
                     </div>
                 </div>`;
-                container.innerHTML += card;
             });
         }
 
+        // 記帳功能
         function quickConvert() {
             const jpy = document.getElementById('quickJpy').value;
             document.getElementById('quickTwd').innerText = jpy ? Math.round(jpy * rate) : 0;
@@ -451,6 +350,7 @@ function copyTranslation() {
 
         function renderExpenses() {
             const list = document.getElementById('expense-list');
+            if(!list) return;
             list.innerHTML = '';
             let total = 0;
             expenses.forEach((ex, idx) => {
@@ -470,11 +370,13 @@ function copyTranslation() {
             document.getElementById('totalExpense').innerText = `NT$ ${total}`;
         }
         function removeExp(i) { expenses.splice(i, 1); localStorage.setItem('ok_exp', JSON.stringify(expenses)); renderExpenses(); }
-        function clearExpenses() { if(confirm("確定清除？")) { expenses = []; localStorage.setItem('ok_exp', '[]'); renderExpenses(); } }
+        function clearExpenses() { if(confirm("確定清除全部支出？")) { expenses = []; localStorage.setItem('ok_exp', '[]'); renderExpenses(); } }
 
+        // 清單功能
         let checks = JSON.parse(localStorage.getItem('ok_chk') || '["護照", "日幣現金", "駕照譯本", "網卡", "泳衣"]');
         function renderChecks() {
             const container = document.getElementById('check-items');
+            if(!container) return;
             container.innerHTML = '';
             checks.forEach((c, idx) => {
                 container.innerHTML += `
@@ -490,104 +392,111 @@ function copyTranslation() {
         }
         function removeCheck(i) { checks.splice(i, 1); localStorage.setItem('ok_chk', JSON.stringify(checks)); renderChecks(); }
 
+        // 備忘錄
         function saveMemo() {
             const val = document.getElementById('memo').value;
             localStorage.setItem('ok_memo', val);
             const urls = val.match(/(https?:\/\/[^\s]+)/g);
             const linkDiv = document.getElementById('memoLinks');
+            if(!linkDiv) return;
             linkDiv.innerHTML = '';
             if(urls) urls.forEach(u => linkDiv.innerHTML += `<a href="${u}" target="_blank" class="bg-muji-brown text-white text-[10px] px-3 py-2 rounded-full truncate max-w-[150px]">🔗 開啟連結</a>`);
         }
 
-        function mockTranslate() {
-            const input = document.getElementById('cnInput').value;
-            if(!input) return;
-            document.getElementById('jpOutput').innerText = "...";
-            setTimeout(() => {
-                document.getElementById('jpOutput').innerText = input + " をお願いします (請給我" + input + ")";
-            }, 500);
+        // 翻譯功能
+        async function translateText() {
+            const text = document.getElementById('cnInput').value.trim();
+            const outputDiv = document.getElementById('jpOutput');
+            if (!text) { outputDiv.innerText = "..."; return; }
+            outputDiv.innerText = "正在翻譯...";
+            try {
+                const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=zh-CN&tl=ja&dt=t&q=${encodeURIComponent(text)}`;
+                const response = await fetch(url);
+                const data = await response.json();
+                if (data && data[0]) {
+                    let translatedText = "";
+                    data[0].forEach(item => { if (item[0]) translatedText += item[0]; });
+                    outputDiv.innerText = translatedText;
+                }
+            } catch (error) { outputDiv.innerText = "連線異常"; }
+        }
+
+        function speakJapanese() {
+            const text = document.getElementById('jpOutput').innerText;
+            if (!text || text === "..." || text === "正在翻譯...") return;
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'ja-JP';
+            utterance.rate = 0.85;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function copyTranslation() {
+            const text = document.getElementById('jpOutput').innerText;
+            if (!text || text === "...") return;
+            navigator.clipboard.writeText(text).then(() => {
+                alert("已複製日文");
+            });
+        }
+
+        // 天氣抓取
+        async function fetchOkinawaWeeklyWeather() {
+            const container = document.getElementById('weather-container');
+            const updateTimeBtn = document.getElementById('update-time');
+            const lat = 26.2124, lon = 127.6809;
+            const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=weathercode,temperature_2m_max,temperature_2m_min&timezone=Asia%2FTokyo`;
+
+            try {
+                const response = await fetch(url);
+                const data = await response.json();
+                const daily = data.daily;
+                container.innerHTML = '';
+                const now = new Date();
+                updateTimeBtn.innerText = `更新: ${now.getHours()}:${now.getMinutes().toString().padStart(2, '0')}`;
+
+                daily.time.forEach((dateStr, index) => {
+                    const date = new Date(dateStr);
+                    const dayLabel = (index === 0) ? "今日" : `${date.getMonth() + 1}/${date.getDate()}`;
+                    const weekDays = ["日", "一", "二", "三", "四", "五", "六"];
+                    const weekLabel = (index === 0) ? "Today" : `週${weekDays[date.getDay()]}`;
+                    const weatherCode = daily.weathercode[index];
+                    const maxTemp = Math.round(daily.temperature_2m_max[index]);
+                    const minTemp = Math.round(daily.temperature_2m_min[index]);
+
+                    let icon = "fa-sun text-orange-400"; 
+                    if (weatherCode >= 1 && weatherCode <= 3) icon = "fa-cloud-sun text-yellow-500";
+                    if (weatherCode >= 51 && weatherCode <= 67) icon = "fa-cloud-showers-heavy text-blue-400";
+                    if (weatherCode >= 95) icon = "fa-cloud-bolt text-purple-400";
+
+                    const isToday = (index === 0) ? "bg-muji-brown text-white shadow-md" : "bg-white border border-muji-sand text-muji-brown";
+                    const labelColor = (index === 0) ? "text-white/80" : "text-muji-accent";
+
+                    container.innerHTML += `
+                        <div class="min-w-[70px] p-3 rounded-2xl ${isToday} flex flex-col items-center shrink-0">
+                            <p class="text-[9px] font-black uppercase ${labelColor}">${weekLabel}</p>
+                            <p class="text-[11px] font-bold mb-2">${dayLabel}</p>
+                            <i class="fa-solid ${icon} text-xl my-2"></i>
+                            <div class="mt-1">
+                                <span class="font-black text-sm">${maxTemp}°</span>
+                                <span class="text-[9px] ${labelColor} ml-1">${minTemp}°</span>
+                            </div>
+                        </div>`;
+                });
+            } catch (e) { container.innerHTML = "天氣讀取失敗"; }
         }
 
         window.onload = () => {
             switchDay(1);
             renderExpenses();
             renderChecks();
-            document.getElementById('memo').value = localStorage.getItem('ok_memo') || '';
-            saveMemo();
+            fetchOkinawaWeeklyWeather();
+            const savedMemo = localStorage.getItem('ok_memo');
+            if(savedMemo) {
+                document.getElementById('memo').value = savedMemo;
+                saveMemo();
+            }
         };
-    // ✅ 新增開始：抓取「一週」天氣功能
-async function fetchOkinawaWeeklyWeather() {
-    const container = document.getElementById('weather-container');
-    const updateTimeBtn = document.getElementById('update-time');
-    
-    // 沖繩那霸經緯度
-    const lat = 26.2124;
-    const lon = 127.6809;
-    // 設定抓取每日預報 (daily)，包含天氣代碼、最高溫、最低溫
-    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=weathercode,temperature_2m_max,temperature_2m_min&timezone=Asia%2FTokyo`;
-
-    try {
-        const response = await fetch(url);
-        if (!response.ok) throw new Error('API 連線失敗');
-        const data = await response.json();
-        const daily = data.daily;
-        
-        container.innerHTML = ''; // 清除加載動畫
-        const now = new Date();
-        updateTimeBtn.innerText = `更新: ${now.getHours()}:${now.getMinutes().toString().padStart(2, '0')}`;
-
-        // 核心邏輯：循環生成 7 天的資料
-        daily.time.forEach((dateStr, index) => {
-            const date = new Date(dateStr);
-            // 格式化日期：今日顯示「今日」，其餘顯示「4/8」
-            const dayLabel = (index === 0) ? "今日" : `${date.getMonth() + 1}/${date.getDate()}`;
-            // 取得星期幾
-            const weekDays = ["日", "一", "二", "三", "四", "五", "六"];
-            const weekLabel = (index === 0) ? "Today" : `週${weekDays[date.getDay()]}`;
-            
-            const weatherCode = daily.weathercode[index];
-            const maxTemp = Math.round(daily.temperature_2m_max[index]);
-            const minTemp = Math.round(daily.temperature_2m_min[index]);
-
-            // 天氣圖示邏輯優化
-            let icon = "fa-sun text-orange-400"; 
-            if (weatherCode >= 1 && weatherCode <= 3) icon = "fa-cloud-sun text-yellow-500";
-            if (weatherCode >= 45 && weatherCode <= 48) icon = "fa-smog text-gray-400";
-            if (weatherCode >= 51 && weatherCode <= 67) icon = "fa-cloud-showers-heavy text-blue-400";
-            if (weatherCode >= 71 && weatherCode <= 86) icon = "fa-snowflake text-blue-200";
-            if (weatherCode >= 95) icon = "fa-cloud-bolt text-purple-400";
-
-            // 今日卡片特別加深顏色，增加辨識度
-            const isToday = (index === 0) ? "bg-muji-brown text-white shadow-md" : "bg-white border border-muji-sand text-muji-brown";
-            const labelColor = (index === 0) ? "text-white/80" : "text-muji-accent";
-            const tempColor = (index === 0) ? "text-white" : "text-muji-brown";
-
-            container.innerHTML += `
-                <div class="min-w-[70px] p-3 rounded-2xl ${isToday} flex flex-col items-center transition-all shrink-0">
-                    <p class="text-[9px] font-black uppercase tracking-tighter ${labelColor}">${weekLabel}</p>
-                    <p class="text-[11px] font-bold mb-2">${dayLabel}</p>
-                    <i class="fa-solid ${icon} text-xl my-2"></i>
-                    <div class="mt-1">
-                        <span class="font-black text-sm ${tempColor}">${maxTemp}°</span>
-                        <span class="text-[9px] ${labelColor} ml-1">${minTemp}°</span>
-                    </div>
-                </div>
-            `;
-        });
-    } catch (error) {
-        container.innerHTML = `<div class="w-full py-4 text-[10px] text-muji-red text-center">無法讀取預報，請確認網路連線。</div>`;
-        console.error("Weather Error:", error);
-    }
-}
-
-// ⚠️ 確保 window.onload 中有執行此函數
-const originalOnloadFunc = window.onload;
-window.onload = () => {
-    if (originalOnloadFunc) originalOnloadFunc();
-    fetchOkinawaWeeklyWeather(); // 執行一週天氣抓取
-};
-// ✅ 新增結束
-
     </script>
 </body>
 </html>
+
