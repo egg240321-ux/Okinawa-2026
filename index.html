@@ -55,13 +55,26 @@
         
         <section id="overview" class="tab-content active">
             <div class="muji-card p-5 mb-6">
-                <h3 class="font-black text-muji-brown mb-4 flex items-center"><i class="fa-solid fa-calendar-day mr-2"></i> 天氣預報概況</h3>
-                <div class="flex justify-between overflow-x-auto hide-scroll gap-4 py-2 text-center">
-                    <div class="min-w-[50px]"><p class="text-[10px] text-muji-accent">4/8</p><i class="fa-solid fa-sun text-orange-400 my-2"></i><p class="font-bold text-sm">24°</p></div>
-                    <div class="min-w-[50px]"><p class="text-[10px] text-muji-accent">4/9</p><i class="fa-solid fa-sun text-orange-400 my-2"></i><p class="font-bold text-sm">25°</p></div>
-                    <div class="min-w-[50px] bg-muji-base rounded-xl p-1 shadow-inner"><p class="text-[10px] text-muji-accent">4/10</p><i class="fa-solid fa-cloud-sun text-yellow-500 my-2"></i><p class="font-bold text-sm">23°</p></div>
-                    <div class="min-w-[50px]"><p class="text-[10px] text-muji-accent">4/11</p><i class="fa-solid fa-cloud-rain text-blue-300 my-2"></i><p class="font-bold text-sm">21°</p></div>
-                    <div class="min-w-[50px]"><p class="text-[10px] text-muji-accent">4/12</p><i class="fa-solid fa-sun text-orange-400 my-2"></i><p class="font-bold text-sm">24°</p></div>
+    <div class="flex justify-between items-end mb-4">
+        <div>
+            <h3 class="font-black text-muji-brown flex items-center">
+                <i class="fa-solid fa-calendar-week mr-2 text-muji-accent"></i> 沖繩一週天氣預報
+            </h3>
+            <p class="text-[9px] text-muji-accent font-bold mt-1 uppercase tracking-tighter">7-Day Forecast · Naha, Okinawa</p>
+        </div>
+        <span class="text-[9px] font-normal text-muji-accent bg-muji-base px-2 py-1 rounded-full border border-muji-sand" id="update-time">連線中...</span>
+    </div>
+
+    <div id="weather-container" class="flex overflow-x-auto hide-scroll gap-3 py-1 text-center">
+        <div class="w-full py-6 text-xs text-muji-accent animate-pulse flex flex-col items-center">
+            <i class="fa-solid fa-satellite-dish mb-2 text-lg"></i>
+            正在擷取未來一週氣象數據...
+        </div>
+    </div>
+    
+    <div class="flex justify-between items-center mt-3 pt-2 border-t border-muji-sand/50">
+        <p class="text-[8px] text-muji-accent italic">⬅️ 左右滑動查看完整一週</p>
+        <p class="text-[8px] text-muji-accent">Data by Open-Meteo</p>
                 </div>
             </div>
 
@@ -512,6 +525,79 @@ document.getElementById('cnInput').addEventListener('keypress', function (e) {
             document.getElementById('memo').value = localStorage.getItem('ok_memo') || '';
             saveMemo();
         };
+    // ✅ 新增開始：抓取「一週」天氣功能
+async function fetchOkinawaWeeklyWeather() {
+    const container = document.getElementById('weather-container');
+    const updateTimeBtn = document.getElementById('update-time');
+    
+    // 沖繩那霸經緯度
+    const lat = 26.2124;
+    const lon = 127.6809;
+    // 設定抓取每日預報 (daily)，包含天氣代碼、最高溫、最低溫
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=weathercode,temperature_2m_max,temperature_2m_min&timezone=Asia%2FTokyo`;
+
+    try {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error('API 連線失敗');
+        const data = await response.json();
+        const daily = data.daily;
+        
+        container.innerHTML = ''; // 清除加載動畫
+        const now = new Date();
+        updateTimeBtn.innerText = `更新: ${now.getHours()}:${now.getMinutes().toString().padStart(2, '0')}`;
+
+        // 核心邏輯：循環生成 7 天的資料
+        daily.time.forEach((dateStr, index) => {
+            const date = new Date(dateStr);
+            // 格式化日期：今日顯示「今日」，其餘顯示「4/8」
+            const dayLabel = (index === 0) ? "今日" : `${date.getMonth() + 1}/${date.getDate()}`;
+            // 取得星期幾
+            const weekDays = ["日", "一", "二", "三", "四", "五", "六"];
+            const weekLabel = (index === 0) ? "Today" : `週${weekDays[date.getDay()]}`;
+            
+            const weatherCode = daily.weathercode[index];
+            const maxTemp = Math.round(daily.temperature_2m_max[index]);
+            const minTemp = Math.round(daily.temperature_2m_min[index]);
+
+            // 天氣圖示邏輯優化
+            let icon = "fa-sun text-orange-400"; 
+            if (weatherCode >= 1 && weatherCode <= 3) icon = "fa-cloud-sun text-yellow-500";
+            if (weatherCode >= 45 && weatherCode <= 48) icon = "fa-smog text-gray-400";
+            if (weatherCode >= 51 && weatherCode <= 67) icon = "fa-cloud-showers-heavy text-blue-400";
+            if (weatherCode >= 71 && weatherCode <= 86) icon = "fa-snowflake text-blue-200";
+            if (weatherCode >= 95) icon = "fa-cloud-bolt text-purple-400";
+
+            // 今日卡片特別加深顏色，增加辨識度
+            const isToday = (index === 0) ? "bg-muji-brown text-white shadow-md" : "bg-white border border-muji-sand text-muji-brown";
+            const labelColor = (index === 0) ? "text-white/80" : "text-muji-accent";
+            const tempColor = (index === 0) ? "text-white" : "text-muji-brown";
+
+            container.innerHTML += `
+                <div class="min-w-[70px] p-3 rounded-2xl ${isToday} flex flex-col items-center transition-all shrink-0">
+                    <p class="text-[9px] font-black uppercase tracking-tighter ${labelColor}">${weekLabel}</p>
+                    <p class="text-[11px] font-bold mb-2">${dayLabel}</p>
+                    <i class="fa-solid ${icon} text-xl my-2"></i>
+                    <div class="mt-1">
+                        <span class="font-black text-sm ${tempColor}">${maxTemp}°</span>
+                        <span class="text-[9px] ${labelColor} ml-1">${minTemp}°</span>
+                    </div>
+                </div>
+            `;
+        });
+    } catch (error) {
+        container.innerHTML = `<div class="w-full py-4 text-[10px] text-muji-red text-center">無法讀取預報，請確認網路連線。</div>`;
+        console.error("Weather Error:", error);
+    }
+}
+
+// ⚠️ 確保 window.onload 中有執行此函數
+const originalOnloadFunc = window.onload;
+window.onload = () => {
+    if (originalOnloadFunc) originalOnloadFunc();
+    fetchOkinawaWeeklyWeather(); // 執行一週天氣抓取
+};
+// ✅ 新增結束
+
     </script>
 </body>
 </html>
