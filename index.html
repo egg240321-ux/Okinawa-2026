@@ -162,22 +162,136 @@
                 </div>
             </div>
 
-            <div class="muji-card p-6">
-                <h3 class="font-black text-muji-brown mb-4"><i class="fa-solid fa-note-sticky mr-2"></i> 個人備忘錄</h3>
-                <textarea id="memo" oninput="saveMemo()" class="w-full h-40 bg-muji-base p-4 rounded-2xl text-sm border-none leading-relaxed" placeholder="輸入文字... 網址會自動轉連結"></textarea>
-                <div id="memoLinks" class="flex flex-wrap gap-2 mt-4"></div>
-            </div>
-        </section>
+<div class="muji-card p-6 mb-6">
+    <h3 class="font-black text-muji-brown mb-4 flex items-center">
+        <i class="fa-solid fa-language mr-2"></i> 即時翻譯 (中 ➡️ 日)
+    </h3>
+    
+    <div class="flex flex-col gap-4">
+        <div class="relative">
+            <textarea id="cnInput" 
+                class="w-full bg-muji-base p-4 rounded-2xl text-sm h-28 border-none focus:ring-2 focus:ring-muji-accent outline-none shadow-inner" 
+                placeholder="請輸入中文內容..."></textarea>
+            <button onclick="document.getElementById('cnInput').value=''; translateText();" 
+                class="absolute right-3 top-3 text-muji-accent/50">
+                <i class="fa-solid fa-circle-xmark"></i>
+            </button>
+        </div>
 
-        <section id="info" class="tab-content">
-            <div class="muji-card p-6 mb-6">
-                <h3 class="font-black text-muji-brown mb-4">即時翻譯 (中 ➡️ 日)</h3>
-                <div class="flex flex-col gap-3">
-                    <textarea id="cnInput" class="w-full bg-muji-base p-4 rounded-xl text-sm h-20 border-none" placeholder="輸入中文..."></textarea>
-                    <div id="jpOutput" class="bg-muji-sand/30 p-4 rounded-xl text-sm font-black text-muji-brown min-h-[50px]">結果會顯示在這裡...</div>
-                    <button onclick="mockTranslate()" class="bg-muji-brown text-white py-3 rounded-xl font-black btn-click">翻譯</button>
-                </div>
+        <div class="flex justify-center -my-2 z-10">
+            <div class="bg-white rounded-full p-2 shadow-md border border-muji-sand">
+                <i class="fa-solid fa-arrow-down text-muji-brown"></i>
             </div>
+        </div>
+
+        <div class="bg-white border-2 border-muji-sand p-5 rounded-2xl min-h-[120px] relative shadow-sm">
+            <div id="jpOutput" class="text-lg font-black text-muji-brown mb-2 min-h-[1.5rem]">...</div>
+            
+            <div id="romajiOutput" class="text-[10px] tracking-widest text-muji-accent font-bold uppercase mb-4"></div>
+            
+            <div class="flex justify-end gap-3 mt-2 border-t border-muji-sand pt-3">
+                <button onclick="copyTranslation()" class="text-muji-accent text-xs btn-click flex items-center gap-1">
+                    <i class="fa-regular fa-copy"></i> 複製
+                </button>
+                <button onclick="speakJapanese()" id="speakBtn" class="bg-muji-brown text-white px-4 py-2 rounded-xl text-xs font-black btn-click flex items-center gap-2">
+                    <i class="fa-solid fa-volume-high"></i> 發音
+                </button>
+            </div>
+        </div>
+
+        <button onclick="translateText()" 
+            class="w-full bg-muji-brown text-white py-4 rounded-2xl font-black text-md btn-click shadow-lg mt-2">
+            立即翻譯
+        </button>
+    </div>
+</div>
+
+<script>
+/**
+ * 調用 Google Translate 免費接口
+ */
+async function translateText() {
+    const text = document.getElementById('cnInput').value.trim();
+    const outputDiv = document.getElementById('jpOutput');
+    const romajiDiv = document.getElementById('romajiOutput');
+    
+    if (!text) {
+        outputDiv.innerText = "等待輸入...";
+        romajiDiv.innerText = "";
+        return;
+    }
+
+    outputDiv.innerText = "翻譯中...";
+    romajiDiv.innerText = "";
+
+    try {
+        // 使用 Google Translate API (此接口包含翻譯與羅馬拼音)
+        const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=zh-CN&tl=ja&dt=t&dt=rm&q=${encodeURIComponent(text)}`;
+        
+        const response = await fetch(url);
+        const data = await response.json();
+
+        // data[0] 是翻譯結果，data[0][1] 通常包含羅馬拼音
+        if (data && data[0]) {
+            let translatedText = "";
+            let romajiText = "";
+
+            data[0].forEach(item => {
+                if (item[0]) translatedText += item[0]; // 翻譯後的日文
+                if (item[3]) romajiText += item[3];     // 羅馬拼音 (可能在索引 3 或 2)
+            });
+
+            outputDiv.innerText = translatedText;
+            romajiDiv.innerText = romajiText || "---";
+        }
+    } catch (error) {
+        outputDiv.innerText = "連線失敗，請檢查網路";
+        console.error(error);
+    }
+}
+
+/**
+ * 語音合成：日文發音
+ */
+function speakJapanese() {
+    const text = document.getElementById('jpOutput').innerText;
+    if (!text || text === "..." || text === "翻譯中...") return;
+
+    // 檢查瀏覽器是否支援
+    if (!window.speechSynthesis) {
+        alert("您的手機瀏覽器不支援語音功能");
+        return;
+    }
+
+    // 停止正在進行的發音
+    window.speechSynthesis.cancel();
+
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'ja-JP'; // 設定為日文
+    utterance.rate = 0.9;     // 語速稍微慢一點點，聽得比較清楚
+    utterance.pitch = 1.0;
+
+    window.speechSynthesis.speak(utterance);
+}
+
+/**
+ * 複製功能
+ */
+function copyTranslation() {
+    const text = document.getElementById('jpOutput').innerText;
+    navigator.clipboard.writeText(text).then(() => {
+        alert("已複製日文內容！");
+    });
+}
+
+// 監聽輸入框，按 Enter 也可以翻譯
+document.getElementById('cnInput').addEventListener('keypress', function (e) {
+    if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        translateText();
+    }
+});
+</script>
 
             <h3 class="font-black text-muji-brown mb-4 px-2">日本旅遊提醒</h3>
             <div class="space-y-4">
