@@ -247,7 +247,6 @@ async function translateText() {
 
             data[0].forEach(item => {
                 if (item[0]) translatedText += item[0]; // 翻譯後的日文
-                if (item[3]) romajiText += item[3];     // 羅馬拼音 (可能在索引 3 或 2)
             });
 
             outputDiv.innerText = translatedText;
