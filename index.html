@@ -485,17 +485,91 @@
             } catch (e) { container.innerHTML = "天氣讀取失敗"; }
         }
 
-        window.onload = () => {
-            switchDay(1);
-            renderExpenses();
-            renderChecks();
-            fetchOkinawaWeeklyWeather();
-            const savedMemo = localStorage.getItem('ok_memo');
-            if(savedMemo) {
-                document.getElementById('memo').value = savedMemo;
-                saveMemo();
-            }
-        };
+/**
+ * 核心功能：初始化與讀取 LocalStorage (解決資料消失問題)
+ */
+function initializeAppData() {
+    console.log("正在執行 App 資料初始化...");
+
+    // 1. 讀取備忘錄 (Memo)
+    const savedMemo = localStorage.getItem('ok_memo');
+    const memoField = document.getElementById('memo');
+    if (savedMemo && memoField) {
+        memoField.value = savedMemo;
+        updateMemoLinks(savedMemo); // 恢復連結按鈕
+    }
+
+    // 2. 讀取記帳資料 (Expenses)
+    const savedExp = localStorage.getItem('ok_exp');
+    if (savedExp) {
+        expenses = JSON.parse(savedExp);
+        renderExpenses(); // 呼叫原本的渲染函數顯示出來
+    }
+
+    // 3. 讀取清單資料 (Checklist)
+    const savedChk = localStorage.getItem('ok_chk');
+    if (savedChk) {
+        checks = JSON.parse(savedChk);
+        renderChecks(); // 呼叫原本的渲染函數顯示出來
+    }
+
+    // 4. 讀取住宿備註 (第一分頁的 Textarea)
+    const hotelNotes = document.querySelectorAll('#overview textarea');
+    hotelNotes.forEach((area, index) => {
+        const savedNote = localStorage.getItem(`hotel_note_${index}`);
+        if (savedNote) area.value = savedNote;
+        
+        // 增加監聽：一輸入就存檔
+        area.addEventListener('input', () => {
+            localStorage.setItem(`hotel_note_${index}`, area.value);
+        });
+    });
+}
+
+/**
+ * 強化版備忘錄存檔：包含自動識別連結
+ */
+function saveMemo() {
+    const val = document.getElementById('memo').value;
+    localStorage.setItem('ok_memo', val);
+    updateMemoLinks(val);
+}
+
+function updateMemoLinks(text) {
+    const urls = text.match(/(https?:\/\/[^\s]+)/g);
+    const linkDiv = document.getElementById('memoLinks');
+    if (linkDiv) {
+        linkDiv.innerHTML = '';
+        if(urls) {
+            urls.forEach(u => {
+                linkDiv.innerHTML += `<a href="${u}" target="_blank" class="bg-muji-brown text-white text-[9px] px-3 py-1.5 rounded-full truncate max-w-[140px] shadow-sm mb-1 inline-block mr-1">🔗 開啟連結</a>`;
+            });
+        }
+    }
+}
+
+/**
+ * 網頁啟動總開關 (取代原本的 window.onload)
+ */
+window.onload = () => {
+    // 1. 顯示 Day 1 行程
+    if (typeof switchDay === "function") switchDay(1);
+    
+    // 2. 執行資料恢復 (讀取存檔)
+    initializeAppData();
+    
+    // 3. 抓取一週即時天氣
+    if (typeof fetchOkinawaWeeklyWeather === "function") {
+        fetchOkinawaWeeklyWeather();
+    }
+    
+    // 4. 綁定備忘錄監聽 (確保輸入即存檔)
+    const memoBox = document.getElementById('memo');
+    if (memoBox) {
+        memoBox.addEventListener('input', saveMemo);
+    }
+};
+
     </script>
 </body>
 </html>
