@@ -222,7 +222,6 @@
 async function translateText() {
     const text = document.getElementById('cnInput').value.trim();
     const outputDiv = document.getElementById('jpOutput');
-    const romajiDiv = document.getElementById('romajiOutput');
     
     if (!text) {
         outputDiv.innerText = "等待輸入...";
@@ -243,14 +242,12 @@ async function translateText() {
         // data[0] 是翻譯結果，data[0][1] 通常包含羅馬拼音
         if (data && data[0]) {
             let translatedText = "";
-            let romajiText = "";
 
             data[0].forEach(item => {
                 if (item[0]) translatedText += item[0]; // 翻譯後的日文
             });
 
             outputDiv.innerText = translatedText;
-            romajiDiv.innerText = romajiText || "---";
         }
     } catch (error) {
         outputDiv.innerText = "連線失敗，請檢查網路";
